@@ -1,0 +1,26 @@
+# Configuración del ETL. Nada secreto aquí: credenciales y datos de conexión
+# se leen de variables de entorno (ver .env.example).
+
+api:
+  base_url: https://api.mercadolibre.com
+  site_id: MLA                      # Argentina
+  endpoints:
+    token: /oauth/token
+    currencies: /currencies
+    currency_conversions: /currency_conversions/search
+    search: /sites/{site_id}/search
+    items: /items
+  timeout_seconds: 30
+  max_retries: 5                    # reintentos ante 429 / 5xx / errores de red
+  backoff_seconds: 1.5              # espera base; crece x2 en cada reintento
+
+extraction:
+  query: "Samsung Galaxy S24"       # modelo a analizar
+  condition: new                    # solo productos nuevos
+  page_size: 50                     # paginado exigido por el desafío
+  max_records: 500                  # tope total de publicaciones (la API corta en 1000)
+  items_multiget_size: 20           # máximo de ids por llamada a /items?ids=
+  target_currency: USD
+
+database:
+  schema: public

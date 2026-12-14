@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: ml_etl_postgres
+    environment:
+      POSTGRES_DB: ${DB_NAME:-ml_etl}
+      POSTGRES_USER: ${DB_USER:-ml_etl}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?definí DB_PASSWORD en .env}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./sql/ddl.sql:/docker-entrypoint-initdb.d/01_ddl.sql:ro
+
+volumes:
+  pgdata:
